@@ -380,6 +380,7 @@ static const NSTimeInterval MLStreamDisconnectCloseDeadlineSeconds = 0.8;
     newMask |= (NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable);
     [window setStyleMask:newMask];
     [window setLevel:NSNormalWindowLevel];
+    [window setHasShadow:YES];
 
     [window.contentView setNeedsLayout:YES];
     [self.view setNeedsLayout:YES];
@@ -462,6 +463,7 @@ static const NSTimeInterval MLStreamDisconnectCloseDeadlineSeconds = 0.8;
 
         window.styleMask = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
         window.level = NSNormalWindowLevel;
+        window.hasShadow = YES;
     }
     
     if ((window.styleMask & NSWindowStyleMaskFullScreen) == 0) {
@@ -527,6 +529,7 @@ static const NSTimeInterval MLStreamDisconnectCloseDeadlineSeconds = 0.8;
         [window setStyleMask:newMask];
         // Using NSMainMenuWindowLevel + 1 to ensure it covers the menu bar area
         [window setLevel:NSMainMenuWindowLevel + 1];
+        [window setHasShadow:NO];
 
         NSRect targetFrame = screenFrame;
         [window setFrame:targetFrame display:YES];

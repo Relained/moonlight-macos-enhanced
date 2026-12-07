@@ -339,11 +339,12 @@ static id MLRemoteUSBJSONObjectFromData(NSData *data, NSError **errorOut) {
     NSInteger port = 0;
     while ([deadline timeIntervalSinceNow] > 0) {
         NSString *line = [NSString stringWithContentsOfFile:readyFile encoding:NSUTF8StringEncoding error:NULL];
-        NSTextCheckingResult *match = [ready firstMatchInString:[line stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet]
-                                                        options:0 range:NSMakeRange(0, line.length)];
+        NSString *trimmed = [line stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+        NSTextCheckingResult *match = trimmed.length > 0
+            ? [ready firstMatchInString:trimmed options:0 range:NSMakeRange(0, trimmed.length)]
+            : nil;
         if (match != nil) {
-            NSString *text = [line stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-            port = [[[text substringWithRange:[match rangeAtIndex:1]] description] integerValue];
+            port = [[trimmed substringWithRange:[match rangeAtIndex:1]] integerValue];
             break;
         }
         [NSThread sleepForTimeInterval:0.1];
